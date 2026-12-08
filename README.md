@@ -2,22 +2,42 @@
 
 **Turn Ideas Into Real Projects.**
 
-A responsive cream, beige and warm-brown workspace for turning ideas into project plans, tracking tasks, visualizing study notes and collecting completed work.
+A responsive cream, beige and warm-brown project workspace.
 
-## Current features
+## Included in this starter
 - Dashboard and project overview
-- Create projects and add task checklists
-- Automatic task progress tracking
-- Local Idea Lab starter plan
-- Notes Visualizer: mind-map-style nodes, flashcards and quick summaries
-- Portfolio of completed projects with print / Save as PDF
-- Browser localStorage persistence
-- Responsive layout for desktop and mobile
+- Create projects; edit project details; delete projects with confirmation
+- Add, edit, complete and remove project tasks
+- Task-based progress indicators and due-date timeline
+- Local Idea Lab starter plan (template-based, not AI)
+- Notes Visualizer: mind-map-style nodes, flashcards and quick summary
+- Portfolio view for completed projects with print / Save as PDF
+- Evidence Vault for small files (1 MB per file) stored in this browser
+- Workspace backup export and import
+- Responsive desktop/mobile layout
+- PWA manifest, icon and service-worker offline shell
 
-## Run
-Open `index.html` in a modern browser. No build step is required.
+## Run locally
+Open `index.html` in a modern browser. For PWA install/offline features, serve the folder from localhost or HTTPS.
 
-## Honest limitations
-- Idea Lab and Notes Visualizer use local browser logic; they are not connected to a live AI model.
-- Project data is saved in the current browser only; cloud sync and login are not configured.
-- This repository currently contains a web app starter. Android packaging, public sharing and production deployment still need separate setup and testing.
+## Data and privacy
+Projects, tasks, notes and evidence are stored in this browser's local storage. They do not sync between devices. Export a backup regularly and keep it private. Browser storage can be cleared by the browser or device.
+
+See [Privacy information](privacy.html).
+
+## Important limitations
+- Idea Lab uses a local starter template; it is not connected to an AI model.
+- Notes Visualizer formats pasted text locally; it does not generate AI diagrams.
+- Login, cloud sync, public share links and server-side AI are not implemented.
+- Urdu interface is not implemented yet.
+- Android APK/AAB has not been built.
+- GitHub Pages deployment requires enabling Pages in repository Settings → Pages → GitHub Actions. A successful Actions run is needed before a live URL can be confirmed.
+
+## Basic static checks
+With Node.js installed, run:
+
+```bash
+node tests/smoke-check.js
+```
+
+These checks inspect expected source files and features; they are not a substitute for browser/device testing.
