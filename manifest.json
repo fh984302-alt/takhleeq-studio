@@ -1,0 +1,14 @@
+{
+  "name": "Takhleeq Studio",
+  "short_name": "Takhleeq",
+  "description": "Turn ideas into real projects.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f1e9",
+  "theme_color": "#76563e",
+  "orientation": "any",
+  "icons": [
+    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}
+  ]
+}
