@@ -26,7 +26,7 @@ assert.ok(worker.includes("\"./TERMS.html\""), "Terms page should be included in
 
 
 const vm = require("node:vm");
-const inlineScripts = [...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)];
+const inlineScripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
 assert.ok(inlineScripts.length > 0, "No inline application scripts found");
 inlineScripts.forEach((match, index) => {
   new vm.Script(match[1], { filename: `index.html:inline-script-${index + 1}` });
