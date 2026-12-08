@@ -20,4 +20,4 @@
 - `AI_API_KEY`
 - `AI_MODEL`
 
-These are documentation placeholders, not working credentials. No AI endpoint is included in this repository yet.
+These are documentation placeholders, not working credentials. A draft Supabase Edge Function scaffold exists in the repository, but no AI endpoint is configured, deployed or connected to the public app.
