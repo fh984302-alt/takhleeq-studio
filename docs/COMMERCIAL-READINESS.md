@@ -1,6 +1,6 @@
 # Commercial readiness — release checklist
 
-**Current release: 0.9.0 prototype. Not yet a finished commercial service.**
+**Current release: 0.9.0 prototype, publicly deployed. Not yet a finished commercial service.**
 
 ## Available in the repository
 - Responsive single-page workspace and cream / beige / brown visual system.
@@ -13,7 +13,8 @@
 
 ## Release blockers
 - [ ] Browser/device QA, accessibility review and data-loss testing.
-- [ ] Enable and verify a public HTTPS deployment.
+- [x] Enable and verify the public HTTPS prototype deployment on GitHub Pages.
+- [ ] Select production hosting appropriate for a commercial service before accepting customers or payments.
 - [ ] Create and configure a managed backend, authentication and per-user data isolation.
 - [ ] Deploy cloud database, private file storage, backups, export and account deletion.
 - [ ] Configure AI provider secrets server-side, deploy the AI endpoint, and test consent, quotas, budget controls and error handling.
