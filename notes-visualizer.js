@@ -31,7 +31,7 @@
         lines.slice(1, 13).map(function (line) { return '<li>' + esc(line) + '</li>'; }).join("") +
         '</ul><p class="notes-count">' + lines.length + ' key points · processed on this device</p></div>';
     }
-    target.innerHTML = body + '<div class="notes-tools"><button type="button" class="btn alt" data-notes-download>Download study notes</button><button type="button" class="btn alt" data-notes-copy>Copy text</button></div>';
+    target.innerHTML = body + '<div class="notes-tools"><button type="button" class="btn alt" data-notes-download>Download study notes</button><button type="button" class="btn alt" data-notes-copy>Copy text</button><button type="button" class="btn alt" data-notes-reset>Clear result</button></div>';
   }
   document.addEventListener("click", function (event) {
     var visual = event.target.closest("[data-visual]");
@@ -49,16 +49,28 @@
       if (hint) hint.textContent = reviewed ? "Reviewed ✓" : "Tap when reviewed";
       return;
     }
+    if (event.target.closest("[data-notes-reset]")) {
+      var output = document.getElementById("visual");
+      if (output) output.innerHTML = "";
+      latestText = ""; latestMode = "summary"; return;
+    }
     if (event.target.closest("[data-notes-download]")) {
       var blob = new Blob(["TAKHLEEQ STUDIO — NOTES\nMode: " + latestMode + "\n\n" + latestText], {type:"text/plain;charset=utf-8"});
       var url = URL.createObjectURL(blob), a = document.createElement("a");
       a.href = url; a.download = "takhleeq-study-notes.txt"; a.click();
       setTimeout(function () { URL.revokeObjectURL(url); }, 1000); return;
     }
-    if (event.target.closest("[data-notes-copy]") && navigator.clipboard && navigator.clipboard.writeText) {
+    if (event.target.closest("[data-notes-copy]")) {
+      if (!navigator.clipboard || !navigator.clipboard.writeText) {
+        var unavailable = document.getElementById("toast");
+        if (unavailable) { unavailable.textContent = "Copy is unavailable. Use Download instead."; unavailable.style.display = "block"; }
+        return;
+      }
       navigator.clipboard.writeText(latestText).then(function () {
         var t = document.getElementById("toast"); if (t) { t.textContent = "Notes copied."; t.style.display = "block"; }
-      }).catch(function () {});
+      }).catch(function () {
+        var t = document.getElementById("toast"); if (t) { t.textContent = "Copy failed. Try Download instead."; t.style.display = "block"; }
+      });
     }
   }, true);
   var style = document.createElement("style");
