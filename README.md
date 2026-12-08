@@ -12,9 +12,10 @@ A responsive cream, beige and warm-brown project workspace.
 - Local Idea Lab starter plan (template-based, not AI)
 - Notes Visualizer: mind-map-style nodes, flashcards and quick summary
 - Portfolio view for completed projects with print / Save as PDF
-- Evidence Vault for small files (1 MB per file) stored in this browser
+- Evidence Vault for small files (1 MB per file; 4 MB aggregate cap) stored in this browser
 - Workspace backup export and import
-- Responsive desktop/mobile layout
+- Responsive desktop, tablet and mobile layout with keyboard focus support
+- English/Urdu navigation and translated core interface labels
 - PWA manifest, icon and service-worker offline shell
 
 ## Live website
@@ -33,7 +34,7 @@ See [Privacy information](privacy.html).
 - Idea Lab uses a local starter template; it is not connected to an AI model.
 - Notes Visualizer formats pasted text locally; it does not generate AI diagrams.
 - Login, cloud sync, public share links and server-side AI are not implemented.
-- Urdu interface is not implemented yet.
+- Urdu translation covers navigation and common interface labels; some generated content and messages remain English.
 - Android APK/AAB has not been built.
 - The prototype is deployed with GitHub Pages. This is a public prototype URL, not a commercial production service.
 
