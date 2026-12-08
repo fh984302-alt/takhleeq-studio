@@ -17,6 +17,10 @@ A responsive cream, beige and warm-brown project workspace.
 - Responsive desktop/mobile layout
 - PWA manifest, icon and service-worker offline shell
 
+## Live website
+
+The current prototype is published at [https://fh984302-alt.github.io/takhleeq-studio/](https://fh984302-alt.github.io/takhleeq-studio/).
+
 ## Run locally
 Open `index.html` in a modern browser. For PWA install/offline features, serve the folder from localhost or HTTPS.
 
@@ -31,7 +35,7 @@ See [Privacy information](privacy.html).
 - Login, cloud sync, public share links and server-side AI are not implemented.
 - Urdu interface is not implemented yet.
 - Android APK/AAB has not been built.
-- GitHub Pages deployment requires enabling Pages in repository Settings → Pages → GitHub Actions. A successful Actions run is needed before a live URL can be confirmed.
+- The prototype is deployed with GitHub Pages. This is a public prototype URL, not a commercial production service.
 
 ## Basic static checks
 With Node.js installed, run:
