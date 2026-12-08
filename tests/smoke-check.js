@@ -10,7 +10,7 @@ const privacy = fs.readFileSync("privacy.html", "utf8");
 for (const feature of ["Dashboard", "Idea Lab", "My Projects", "Timeline", "Notes Visualizer", "Portfolio", "Evidence Vault"]) {
   assert.ok(html.includes(feature), `Missing app section: ${feature}`);
 }
-for (const behavior of ["editproject", "deleteproject", "editTask", "saveEvidence", "restoreBackup", "makeplan", "projectId", "20*1024*1024", "replace the workspace", "No projects match your search", "4*1024*1024", "evidenceSize", "applyLanguage", "ڈیش بورڈ", "translateUI", "آپ کا خیال", "Main navigation", "min-height:44px"]) {
+for (const behavior of ["editproject", "deleteproject", "editTask", "saveEvidence", "restoreBackup", "makeplan", "projectId", "20*1024*1024", "replace the workspace", "No projects match your search", "4*1024*1024", "evidenceSize", "applyLanguage", "ڈیش بورڈ", "translateUI", "آپ کا خیال", "Main navigation", "min-height:44px", "Skip to main content", "aria-live=\"polite\"", "MutationObserver", "data-goto", "role=\"button\""]) {
   assert.ok(html.includes(behavior), `Missing expected behavior: ${behavior}`);
 }
 assert.equal(manifest.name, "Takhleeq Studio");
@@ -29,6 +29,9 @@ const vm = require("node:vm");
 const notes = fs.readFileSync("notes-visualizer.js", "utf8");
 assert.ok(notes.includes("data-notes-reset"), "Notes Visualizer clear control missing");
 assert.ok(notes.includes("Copy is unavailable"), "Notes Visualizer copy fallback missing");
+assert.ok(notes.includes("replace(/[&<>\\"']/g"), "Notes Visualizer must escape user text before rendering HTML");
+assert.ok(notes.includes("data-flip"), "Notes Visualizer flashcards must expose review controls");
+assert.ok(notes.includes("createObjectURL"), "Notes Visualizer download action missing");
 new vm.Script(notes, { filename: "notes-visualizer.js" });
 const inlineScripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
 assert.ok(inlineScripts.length > 0, "No inline application scripts found");
