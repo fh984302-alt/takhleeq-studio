@@ -39,4 +39,28 @@ inlineScripts.forEach((match, index) => {
   new vm.Script(match[1], { filename: `index.html:inline-script-${index + 1}` });
 });
 
-console.log("Takhleeq Studio static and JavaScript syntax checks passed.");
+
+const listeners = {};
+const visual = { innerHTML: "", textContent: "" };
+const notesInput = { value: "Biology <script>alert(1)</script>\nCell membrane protects the cell." };
+const fakeDocument = {
+  addEventListener: (name, fn) => { listeners[name] = fn; },
+  getElementById: (id) => id === "visual" ? visual : id === "notes" ? notesInput : null,
+  createElement: () => ({ style: {} }),
+  head: { appendChild: () => {} }
+};
+const fakeWindow = { document: fakeDocument, navigator: {}, Blob: function(){}, URL: {}, setTimeout };
+vm.runInNewContext(notes, fakeWindow, { filename: "notes-visualizer-runtime.js" });
+assert.equal(typeof listeners.click, "function", "Notes Visualizer click handler must register");
+const click = (selector, element) => listeners.click({
+  target: { closest: (query) => query === selector ? element : null },
+  preventDefault: () => {}, stopImmediatePropagation: () => {}
+});
+click("[data-visual]", { dataset: { visual: "map" } });
+assert.ok(visual.innerHTML.includes("&lt;script&gt;"), "Notes Visualizer must escape HTML in user notes");
+assert.ok(!visual.innerHTML.includes("<script>"), "User notes must never become executable HTML");
+click("[data-visual]", { dataset: { visual: "flash" } });
+assert.ok(visual.innerHTML.includes("data-flip"), "Flashcard mode should render review cards");
+assert.ok(visual.innerHTML.includes("Cell membrane protects the cell"), "Visualizer should preserve note content");
+
+console.log("Takhleeq Studio static, syntax, and Notes Visualizer runtime checks passed.");
