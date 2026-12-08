@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.1 — 8 December 2026
+- Expanded Notes Visualizer runtime checks for flashcard review, summary output and clearing results.
+- Clarified that the current Notes Visualizer is a free local utility, not a live AI service.
+- Clarified that Supabase and AI backend files are scaffolding only and are not deployed.
+
 ## 0.9.0 — 8 December 2026
 - Added local project planning, tasks, progress and timeline.
 - Added local notes formatting, portfolio print view and evidence vault.
