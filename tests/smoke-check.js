@@ -7,10 +7,10 @@ const manifest = JSON.parse(fs.readFileSync("manifest.json", "utf8"));
 const worker = fs.readFileSync("sw.js", "utf8");
 const privacy = fs.readFileSync("privacy.html", "utf8");
 
-for (const feature of ["Dashboard", "Idea Lab", "My Projects", "Timeline", "Notes Visualizer", "Portfolio", "Evidence Vault"]) {
+for (const feature of ["Dashboard", "Idea Lab", "My Projects", "Timeline", "Notes Visualizer", "Portfolio", "Evidence Vault", "Ask Takhleeq"]) {
   assert.ok(html.includes(feature), `Missing app section: ${feature}`);
 }
-for (const behavior of ["editproject", "deleteproject", "editTask", "saveEvidence", "restoreBackup", "makeplan", "projectId", "20*1024*1024", "replace the workspace", "No projects match your search", "4*1024*1024", "evidenceSize", "applyLanguage", "ڈیش بورڈ", "translateUI", "آپ کا خیال", "Main navigation", "min-height:44px", "Skip to main content", "aria-live=\"polite\"", "MutationObserver", "data-goto", "role=\"button\""]) {
+for (const behavior of ["editproject", "deleteproject", "editTask", "saveEvidence", "restoreBackup", "makeplan", "projectId", "20*1024*1024", "replace the workspace", "No projects match your search", "4*1024*1024", "evidenceSize", "applyLanguage", "ڈیش بورڈ", "translateUI", "آپ کا خیال", "Main navigation", "min-height:44px", "Skip to main content", "aria-live=\"polite\"", "MutationObserver", "data-goto", "role=\"button\"", "ask-takhleeq.js", "TAKHLEEQ_SUPABASE_CONFIG", "ask-signin", "ask-signup", "ask-send"]) {
   assert.ok(html.includes(behavior), `Missing expected behavior: ${behavior}`);
 }
 assert.equal(manifest.name, "Takhleeq Studio");
@@ -75,4 +75,19 @@ assert.ok(visual.innerHTML.includes("Cell membrane protects the cell"), "Summary
 click("[data-notes-reset]", {});
 assert.equal(visual.innerHTML, "", "Clear result should remove generated output");
 
-console.log("Takhleeq Studio static, syntax, and Notes Visualizer runtime checks passed.");
+
+const assistantClient = fs.readFileSync("ask-takhleeq.js", "utf8");
+const edge = fs.readFileSync("supabase/functions/ai-assistant/index.ts", "utf8");
+const publicConfig = fs.readFileSync("cloud-config.js", "utf8");
+assert.ok(html.includes('src="./ask-takhleeq.js"'), "Ask Takhleeq client must be loaded");
+assert.ok(html.includes('data-page="assistant"'), "Ask Takhleeq navigation missing");
+assert.ok(html.includes('id="ask-prompt"'), "Ask Takhleeq prompt input missing");
+assert.ok(assistantClient.includes('functions/v1/ai-assistant'), "Assistant must call the protected Edge Function");
+assert.ok(assistantClient.includes('signInWithPassword'), "Assistant sign-in flow missing");
+assert.ok(assistantClient.includes('signUp'), "Assistant account creation flow missing");
+assert.ok(edge.includes('consume_ai_quota'), "Assistant server quota check missing");
+assert.ok(edge.includes('OPENAI_API_KEY'), "AI key must be read server-side");
+assert.ok(!publicConfig.includes("OPENAI_API_KEY"), "OpenAI secret must never appear in browser config");
+new vm.Script(assistantClient, { filename: "ask-takhleeq.js" });
+
+console.log("Takhleeq Studio static, syntax, Notes Visualizer runtime, and Ask Takhleeq integration checks passed.");
