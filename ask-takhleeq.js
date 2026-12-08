@@ -2,7 +2,7 @@
   "use strict";
   var root = document.getElementById("root");
   var client = null;
-  var initialized = false;
+  var authListenerAdded = false;
   var busy = false;
 
   function byId(id) { return document.getElementById(id); }
@@ -26,9 +26,9 @@
     if (chat) chat.hidden = !session;
   }
   function init() {
-    if (!root || !byId("ask-assistant")) { initialized = false; return; }
-    if (initialized) return;
-    initialized = true;
+    var panel = byId("ask-assistant");
+    if (!root || !panel || panel.dataset.initialized === "true") return;
+    panel.dataset.initialized = "true";
     var config = window.TAKHLEEQ_SUPABASE_CONFIG || {};
     if (!config.url || !config.publishableKey || !window.supabase || !window.supabase.createClient) {
       setSetup("AI connection is not configured yet. The app interface is ready, but a Supabase project and secure server-side AI key must be configured before live answers can work.");
@@ -36,7 +36,7 @@
       return;
     }
     try {
-      client = window.supabase.createClient(config.url, config.publishableKey);
+      if (!client) client = window.supabase.createClient(config.url, config.publishableKey);
     } catch (error) {
       setSetup("Could not initialize the secure connection. Check the Supabase URL and publishable key.");
       byId("ask-auth").hidden = true;
@@ -48,10 +48,13 @@
     }).catch(function () {
       setSetup("Could not check your sign-in session. Refresh and try again.");
     });
-    client.auth.onAuthStateChange(function (_event, session) {
-      showSession(session);
-      setSetup(session ? "Signed in. Ask your question below." : "Sign in to use Ask Takhleeq.");
-    });
+    if (!authListenerAdded) {
+      authListenerAdded = true;
+      client.auth.onAuthStateChange(function (_event, session) {
+        showSession(session);
+        setSetup(session ? "Signed in. Ask your question below." : "Sign in to use Ask Takhleeq.");
+      });
+    }
   }
   async function auth(action) {
     if (!client) return;
