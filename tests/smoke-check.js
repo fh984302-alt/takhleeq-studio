@@ -62,5 +62,17 @@ assert.ok(!visual.innerHTML.includes("<script>"), "User notes must never become 
 click("[data-visual]", { dataset: { visual: "flash" } });
 assert.ok(visual.innerHTML.includes("data-flip"), "Flashcard mode should render review cards");
 assert.ok(visual.innerHTML.includes("Cell membrane protects the cell"), "Visualizer should preserve note content");
+const flash = {
+  classList: { toggle: () => true },
+  setAttribute: (name, value) => { flash[name] = value; },
+  querySelector: () => ({ textContent: "" })
+};
+click("[data-flip]", flash);
+assert.equal(flash["aria-pressed"], "true", "Flashcard review state should be keyboard/screen-reader exposed");
+click("[data-visual]", { dataset: { visual: "summary" } });
+assert.ok(visual.innerHTML.includes("Quick revision summary"), "Summary mode should render its heading");
+assert.ok(visual.innerHTML.includes("Cell membrane protects the cell"), "Summary mode should preserve key points");
+click("[data-notes-reset]", {});
+assert.equal(visual.innerHTML, "", "Clear result should remove generated output");
 
 console.log("Takhleeq Studio static, syntax, and Notes Visualizer runtime checks passed.");
