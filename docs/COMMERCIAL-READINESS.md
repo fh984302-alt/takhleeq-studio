@@ -9,22 +9,24 @@
 - Small local evidence attachments and workspace backup export/import.
 - PWA manifest, service worker, icon and install prompt where supported.
 - Privacy information page, security notes, smoke checks and GitHub Pages workflow.
+- Supabase backend starter files: per-user workspace schema, private evidence bucket policies and authenticated AI function with a daily free quota. These are not active until configured and deployed.
 
 ## Release blockers
 - [ ] Browser/device QA, accessibility review and data-loss testing.
 - [ ] Enable and verify a public HTTPS deployment.
-- [ ] Choose and implement a managed backend, authentication and per-user data isolation.
-- [ ] Add cloud database, private file storage, backups, export and account deletion.
-- [ ] Choose an AI provider; implement a server-side proxy, consent UI, quotas and abuse controls. Never expose provider keys in browser code.
+- [ ] Create and configure a managed backend, authentication and per-user data isolation.
+- [ ] Deploy cloud database, private file storage, backups, export and account deletion.
+- [ ] Configure AI provider secrets server-side, deploy the AI endpoint, and test consent, quotas, budget controls and error handling.
+- [ ] Keep **AI Notes Visualizer in the Free plan**: mind maps, summaries and flashcards must not be Plus-only. A transparent fair-use allowance is acceptable.
 - [ ] Implement and test a complete Urdu translation rather than a placeholder.
 - [ ] Build and test Android package; configure signing outside the repository.
 - [ ] Configure support contact, domain, reviewed privacy/terms, retention and incident response.
-- [ ] Implement the selected **freemium** model: useful free core workspace plus an optional Plus tier.
+- [ ] Implement the selected **freemium** model: useful free core workspace plus optional Plus convenience/capacity features.
 - [ ] Implement server-verified subscription entitlements, billing webhooks, cancellation/refunds and receipts before charging users.
 - [ ] Review payment-provider availability, legal, tax, consumer-protection and refund requirements in launch markets before collecting payments.
 
 ## Decisions and access needed
-A production backend cannot be responsibly activated without the owner's choice of provider and creation of the relevant account. Hosting, AI and database credentials must be configured privately by the owner in the provider's secret settings. Never paste passwords, API keys, payment details or signing keys into chat or commit them to GitHub.
+A production backend cannot be activated without the owner's provider project and private configuration. Hosting, AI and database credentials must be configured in provider secret settings. Never paste passwords, API keys, payment details or signing keys into chat or commit them to GitHub.
 
 ## Suggested next architecture
-Static frontend + managed authentication/database + private object storage + server-side AI endpoint. Keep a usable local-only mode and make cloud/AI uploads explicit and user-controlled.
+Static frontend + managed authentication/database + private object storage + server-side AI endpoint. Keep local mode working. The AI Notes Visualizer remains a Free feature with a visible fair-use allowance; Plus focuses on sync, storage, premium customization and other convenience features.
