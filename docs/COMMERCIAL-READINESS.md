@@ -19,7 +19,9 @@
 - [ ] Implement and test a complete Urdu translation rather than a placeholder.
 - [ ] Build and test Android package; configure signing outside the repository.
 - [ ] Configure support contact, domain, reviewed privacy/terms, retention and incident response.
-- [ ] Decide whether payments/subscriptions are needed. Do not collect payments until legal, tax, refund and provider requirements are reviewed.
+- [ ] Implement the selected **freemium** model: useful free core workspace plus an optional Plus tier.
+- [ ] Implement server-verified subscription entitlements, billing webhooks, cancellation/refunds and receipts before charging users.
+- [ ] Review payment-provider availability, legal, tax, consumer-protection and refund requirements in launch markets before collecting payments.
 
 ## Decisions and access needed
 A production backend cannot be responsibly activated without the owner's choice of provider and creation of the relevant account. Hosting, AI and database credentials must be configured privately by the owner in the provider's secret settings. Never paste passwords, API keys, payment details or signing keys into chat or commit them to GitHub.
