@@ -25,7 +25,11 @@ assert.ok(worker.includes("request.mode === \"navigate\""), "Navigation should r
 assert.ok(worker.includes("\"./TERMS.html\""), "Terms page should be included in the offline app shell");
 
 
-const notes = fs.readFileSync("notes-visualizer.js", "utf8");\nassert.ok(notes.includes("data-notes-reset"), "Notes Visualizer clear control missing");\nassert.ok(notes.includes("Copy is unavailable"), "Notes Visualizer copy fallback missing");\nnew vm.Script(notes, { filename: "notes-visualizer.js" });\n\nconst vm = require("node:vm");
+const vm = require("node:vm");
+const notes = fs.readFileSync("notes-visualizer.js", "utf8");
+assert.ok(notes.includes("data-notes-reset"), "Notes Visualizer clear control missing");
+assert.ok(notes.includes("Copy is unavailable"), "Notes Visualizer copy fallback missing");
+new vm.Script(notes, { filename: "notes-visualizer.js" });
 const inlineScripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
 assert.ok(inlineScripts.length > 0, "No inline application scripts found");
 inlineScripts.forEach((match, index) => {
