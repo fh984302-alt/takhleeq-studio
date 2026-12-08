@@ -1,15 +1,27 @@
 // Authenticated AI endpoint. Deploy with Supabase CLI after setting OPENAI_API_KEY.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-};
+const allowedOrigins = new Set([
+  "https://fh984302-alt.github.io",
+  "http://localhost:8000",
+  "http://127.0.0.1:8000",
+]);
+function corsHeadersFor(origin: string | null) {
+  const allowedOrigin = origin && allowedOrigins.has(origin) ? origin : "https://fh984302-alt.github.io";
+  return {
+    "Access-Control-Allow-Origin": allowedOrigin,
+    "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Vary": "Origin",
+  };
+}
 
 Deno.serve(async (req: Request) => {
+  const corsHeaders = corsHeadersFor(req.headers.get("Origin"));
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (req.method !== "POST") return Response.json({ error: "Method not allowed" }, { status: 405, headers: corsHeaders });
+  const origin = req.headers.get("Origin");
+  if (origin && !allowedOrigins.has(origin)) return Response.json({ error: "This origin is not allowed." }, { status: 403, headers: corsHeaders });
 
   const json = (body: unknown, status = 200) => Response.json(body, { status, headers: corsHeaders });
   const authHeader = req.headers.get("Authorization") || "";
@@ -38,7 +50,7 @@ Deno.serve(async (req: Request) => {
 
   const systemPrompt = mode === "notes"
     ? "You are Takhleeq Studio's study and project notes assistant. Organize the user's notes into a concise title, key concepts, a text mind map, and 5 review flashcards. Be accurate, age-appropriate, and say when information is uncertain. Do not invent facts."
-    : "You are Takhleeq Studio's project planning assistant. Turn the user's idea into a practical plan with goal, audience, core features, milestones, risks, and first 3 actions. Be realistic, concise, and age-appropriate.";
+    : "You are Ask Takhleeq, the helpful assistant inside Takhleeq Studio. Answer the user's question clearly and accurately. Help with learning, explanations, brainstorming, writing, and project planning. Be concise, age-appropriate, respectful, and honest about uncertainty. Never claim to access the user's device, files, account, or live data unless the user explicitly provides it. For project ideas, offer practical next steps.";
 
   try {
     const response = await fetch("https://api.openai.com/v1/chat/completions", {
