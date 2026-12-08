@@ -24,4 +24,12 @@ assert.ok(worker.includes("takhleeq-studio-v3"), "Service worker cache version s
 assert.ok(worker.includes("request.mode === \"navigate\""), "Navigation should refresh from network when online");
 assert.ok(worker.includes("\"./TERMS.html\""), "Terms page should be included in the offline app shell");
 
-console.log("Takhleeq Studio static smoke checks passed.");
+
+const vm = require("node:vm");
+const inlineScripts = [...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)];
+assert.ok(inlineScripts.length > 0, "No inline application scripts found");
+inlineScripts.forEach((match, index) => {
+  new vm.Script(match[1], { filename: `index.html:inline-script-${index + 1}` });
+});
+
+console.log("Takhleeq Studio static and JavaScript syntax checks passed.");
