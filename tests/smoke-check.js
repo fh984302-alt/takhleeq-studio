@@ -10,7 +10,7 @@ const privacy = fs.readFileSync("privacy.html", "utf8");
 for (const feature of ["Dashboard", "Idea Lab", "My Projects", "Timeline", "Notes Visualizer", "Portfolio", "Evidence Vault", "Ask Takhleeq"]) {
   assert.ok(html.includes(feature), `Missing app section: ${feature}`);
 }
-for (const behavior of ["editproject", "deleteproject", "editTask", "saveEvidence", "restoreBackup", "makeplan", "projectId", "20*1024*1024", "replace the workspace", "No projects match your search", "4*1024*1024", "evidenceSize", "applyLanguage", "ڈیش بورڈ", "translateUI", "آپ کا خیال", "Main navigation", "min-height:44px", "Skip to main content", "aria-live=\"polite\"", "MutationObserver", "data-goto", "role=\"button\"", "ask-takhleeq.js", "TAKHLEEQ_SUPABASE_CONFIG", "ask-signin", "ask-signup", "ask-send"]) {
+for (const behavior of ["editproject", "deleteproject", "editTask", "saveEvidence", "restoreBackup", "makeplan", "projectId", "20*1024*1024", "replace the workspace", "No projects match your search", "4*1024*1024", "evidenceSize", "applyLanguage", "ڈیش بورڈ", "translateUI", "آپ کا خیال", "Main navigation", "min-height:44px", "Skip to main content", "aria-live=\"polite\"", "MutationObserver", "data-goto", "role=\"button\"", "ask-takhleeq.js", "ask-signin", "ask-signup", "ask-send"]) {
   assert.ok(html.includes(behavior), `Missing expected behavior: ${behavior}`);
 }
 assert.equal(manifest.name, "Takhleeq Studio");
@@ -87,6 +87,7 @@ assert.ok(assistantClient.includes('signInWithPassword'), "Assistant sign-in flo
 assert.ok(assistantClient.includes('signUp'), "Assistant account creation flow missing");
 assert.ok(edge.includes('consume_ai_quota'), "Assistant server quota check missing");
 assert.ok(edge.includes('OPENAI_API_KEY'), "AI key must be read server-side");
+assert.ok(publicConfig.includes("TAKHLEEQ_SUPABASE_CONFIG"), "Public Supabase config placeholder missing");
 assert.ok(!publicConfig.includes("OPENAI_API_KEY"), "OpenAI secret must never appear in browser config");
 new vm.Script(assistantClient, { filename: "ask-takhleeq.js" });
 
