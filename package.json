@@ -1,0 +1,12 @@
+{
+  "name": "takhleeq-studio",
+  "version": "0.9.0",
+  "private": true,
+  "description": "A warm, focused workspace for turning ideas into projects.",
+  "scripts": {
+    "check": "node tests/smoke-check.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
