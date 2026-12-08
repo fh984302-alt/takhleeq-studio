@@ -9,7 +9,7 @@
 - Small local evidence attachments and workspace backup export/import.
 - PWA manifest, service worker, icon and install prompt where supported.
 - Privacy information page, security notes, smoke checks and GitHub Pages workflow.
-- Supabase backend starter files: per-user workspace schema, private evidence bucket policies and authenticated AI function with a daily free quota. These are not active until configured and deployed.
+- Supabase backend scaffolding: draft workspace schema, storage policies and an AI Edge Function example. These are not configured, deployed or active; there is no live login, cloud storage or AI service.
 
 ## Release blockers
 - [ ] Browser/device QA, accessibility review and data-loss testing.
