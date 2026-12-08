@@ -25,7 +25,7 @@ Projects, tasks, notes and evidence are stored in this browser's local storage. 
 
 See [Privacy information](privacy.html).
 
-## Important limitations
+## Project status\nThis repository is an early-stage prototype, not yet a finished commercial service. See [Commercial readiness](docs/COMMERCIAL-READINESS.md), [Security](SECURITY.md), and [draft Terms of Use](TERMS.html).\n\n## Important limitations
 - Idea Lab uses a local starter template; it is not connected to an AI model.
 - Notes Visualizer formats pasted text locally; it does not generate AI diagrams.
 - Login, cloud sync, public share links and server-side AI are not implemented.
