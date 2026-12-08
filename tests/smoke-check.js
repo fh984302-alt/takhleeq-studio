@@ -10,7 +10,7 @@ const privacy = fs.readFileSync("privacy.html", "utf8");
 for (const feature of ["Dashboard", "Idea Lab", "My Projects", "Timeline", "Notes Visualizer", "Portfolio", "Evidence Vault"]) {
   assert.ok(html.includes(feature), `Missing app section: ${feature}`);
 }
-for (const behavior of ["editproject", "deleteproject", "editTask", "saveEvidence", "restoreBackup", "makeplan"]) {
+for (const behavior of ["editproject", "deleteproject", "editTask", "saveEvidence", "restoreBackup", "makeplan", "projectId", "20*1024*1024", "replace the workspace", "No projects match your search"]) {
   assert.ok(html.includes(behavior), `Missing expected behavior: ${behavior}`);
 }
 assert.equal(manifest.name, "Takhleeq Studio");
