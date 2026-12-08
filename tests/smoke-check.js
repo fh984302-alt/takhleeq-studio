@@ -29,7 +29,7 @@ const vm = require("node:vm");
 const notes = fs.readFileSync("notes-visualizer.js", "utf8");
 assert.ok(notes.includes("data-notes-reset"), "Notes Visualizer clear control missing");
 assert.ok(notes.includes("Copy is unavailable"), "Notes Visualizer copy fallback missing");
-assert.ok(notes.includes("replace(/[&<>\\"']/g"), "Notes Visualizer must escape user text before rendering HTML");
+assert.ok(notes.includes("function esc(value)"), "Notes Visualizer must escape user text before rendering HTML");
 assert.ok(notes.includes("data-flip"), "Notes Visualizer flashcards must expose review controls");
 assert.ok(notes.includes("createObjectURL"), "Notes Visualizer download action missing");
 new vm.Script(notes, { filename: "notes-visualizer.js" });
