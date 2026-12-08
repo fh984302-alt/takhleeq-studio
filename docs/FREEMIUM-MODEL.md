@@ -5,7 +5,7 @@
 ## Free plan
 - Local projects, tasks, due dates and progress tracking.
 - Basic idea-planning templates.
-- **AI Notes Visualizer:** turn notes into mind maps, summaries and flashcards.
+- **Notes Visualizer (Free):** create mind maps, summaries and flashcards locally. This is a text utility today, not an AI-powered service.
 - Basic notes organizer.
 - Portfolio preview and print/export.
 - Local workspace backup and restore.
@@ -16,15 +16,15 @@
 - Larger private evidence storage and higher file limits.
 - Premium portfolio themes and advanced export customization.
 - Advanced project-management conveniences and collaboration features, if built.
-- Optional higher AI usage allowance for other AI tools, while the core AI Notes Visualizer remains available on Free.
+- Optional AI tools or higher AI usage allowances may be considered later, only after a secure AI service is actually deployed. The Notes Visualizer remains Free.
 - Clear, published usage limits; no misleading "unlimited" claims.
 
-## AI Notes Visualizer access promise
+## Notes Visualizer access promise
 - Mind maps, summaries and flashcards remain available to Free users.
-- A fair-use daily allowance may apply to control provider costs; show the remaining allowance before use.
+- The current local Notes Visualizer has no AI provider quota. If an AI-powered enhancement is added later, show any fair-use allowance before use.
 - Do not require a paid subscription for the core Notes Visualizer.
-- Label generated content as AI-assisted and let users review/edit it before saving.
-- If the AI service is unavailable, explain the issue and keep local notes available.
+- Clearly distinguish local formatting from any future AI-generated content; label AI output only if a real AI integration is shipped.
+- If a future AI service is unavailable, explain the issue and keep the current local Notes Visualizer available.
 
 ## Product principles
 1. Users can always export or delete their own data without paying.
