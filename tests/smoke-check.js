@@ -84,6 +84,9 @@ assert.ok(html.includes('data-page="assistant"'), "Ask Takhleeq navigation missi
 assert.ok(html.includes('id="ask-prompt"'), "Ask Takhleeq prompt input missing");
 assert.ok(assistantClient.includes('@huggingface/transformers@3'), "Free local AI runtime missing");
 assert.ok(assistantClient.includes('onnx-community/Qwen2.5-0.5B-Instruct'), "Compact local model missing");
+assert.ok(assistantClient.includes("loadingPromise"), "Concurrent AI model requests should share one loading promise");
+assert.ok(assistantClient.includes("if (button) button.disabled = true"), "Idea Lab must load AI when the Ask Takhleeq screen is not mounted");
+assert.ok(assistantClient.includes("if (sendButton) sendButton.disabled = false"), "AI setup must tolerate the send button not being mounted");
 assert.ok(assistantClient.includes('device: (navigator.gpu ? "webgpu" : "wasm")'), "Local WebGPU/WASM execution missing");
 assert.ok(!assistantClient.includes('functions/v1/ai-assistant'), "Browser must not call paid cloud AI");
 assert.ok(!html.includes('supabase-js@2'), "Unused Supabase browser client should not load");
