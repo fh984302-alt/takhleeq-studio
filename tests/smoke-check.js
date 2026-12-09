@@ -20,7 +20,7 @@ assert.ok(html.includes('register("./sw.js")'), "Service worker registration mis
 assert.ok(worker.includes('addEventListener("fetch"'), "Offline fetch handler missing");
 assert.ok(privacy.includes("localStorage") || privacy.includes("locally"), "Privacy page should explain local data storage");
 
-assert.ok(worker.includes("takhleeq-studio-v4"), "Service worker cache version should be bumped");
+assert.ok(worker.includes("takhleeq-studio-v5"), "Service worker cache version should be bumped");
 assert.ok(worker.includes("request.mode === \"navigate\""), "Navigation should refresh from network when online");
 assert.ok(worker.includes("\"./TERMS.html\""), "Terms page should be included in the offline app shell");
 
