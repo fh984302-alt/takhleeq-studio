@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0 — Final personal workspace release
+- Consolidated the project workspace, task tracking, timeline, portfolio, evidence vault, backup/restore, and bilingual navigation.
+- Kept Notes Visualizer free and local to the device.
+- Added optional compact on-device Ask Takhleeq AI; first model download requires internet and performance depends on the device.
+- Clarified local-only storage and that cloud sync, payments, and commercial hosting are not part of this release.
+
 ## 0.9.1 — 8 December 2026
 - Expanded Notes Visualizer runtime checks for flashcard review, summary output and clearing results.
 - Clarified that the current Notes Visualizer is a free local utility, not a live AI service.
