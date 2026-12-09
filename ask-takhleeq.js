@@ -27,6 +27,20 @@
       button.disabled = false;
     } finally { loading = false; }
   }
+
+  window.TakhleeqAI = {
+    ready: function () { return !!generator; },
+    createPlan: async function (idea) {
+      if (!generator) await loadModel();
+      if (!generator) throw new Error("The free on-device model could not be loaded. Check your connection and browser.");
+      var prompt = "Create a practical, detailed but realistic project plan for this idea: " + idea + "\nReturn clear headings for: Project summary; goal and target audience; core features or deliverables; requirements and resources; step-by-step execution plan with actionable numbered tasks; suggested timeline by phase; estimated cost considerations without inventing exact prices; risks and solutions; first three actions. State assumptions where details are missing. Keep it useful for a beginner. Do not claim tasks have been completed.";
+      var output = await generator([{role:"system",content:"You are Takhleeq Studio's project planner. Produce structured, specific, realistic plans. Avoid invented facts and label estimates as estimates."},{role:"user",content:prompt}], {max_new_tokens:650,temperature:0.45,repetition_penalty:1.08});
+      var generated = output && output[0] && output[0].generated_text;
+      var answer = Array.isArray(generated) ? generated[generated.length-1].content : String(generated || "");
+      if (!answer.trim()) throw new Error("The model returned an empty plan. Please try a shorter idea.");
+      return answer.trim();
+    }
+  };
   async function send() {
     if (!generator || busy) return;
     var field = byId("ask-prompt"), prompt = field.value.trim();
