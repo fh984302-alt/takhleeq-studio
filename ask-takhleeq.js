@@ -1,7 +1,7 @@
 /* Takhleeq Studio — genuinely free, local AI. No API key, account, server or billing. */
 (function () {
   "use strict";
-  var generator = null, loading = false, busy = false, history = [];
+  var generator = null, loading = false, loadingPromise = null, busy = false, history = [];
   var MODEL = "onnx-community/Qwen2.5-0.5B-Instruct";
   function byId(id) { return document.getElementById(id); }
   function status(message) { var el = byId("ask-model-status"); if (el) el.textContent = message; }
@@ -22,21 +22,43 @@
     item.textContent = text; list.appendChild(item); list.scrollTop = list.scrollHeight;
   }
   async function loadModel() {
-    if (generator || loading) return;
-    loading = true; var button = byId("ask-load"); button.disabled = true;
+    if (generator) return generator;
+    if (loadingPromise) return loadingPromise;
+
+    loading = true;
+    var button = byId("ask-load");
+    if (button) button.disabled = true;
     status("Loading AI engine… first download may take a few minutes.");
-    try {
-      var mod = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3");
-      status("Downloading the compact AI model… keep this tab open.");
-      generator = await mod.pipeline("text-generation", MODEL, { dtype: "q4", device: (navigator.gpu ? "webgpu" : "wasm"), progress_callback: downloadProgress });
-      status("Free AI is ready on this device.");
-      button.textContent = "AI ready ✓"; byId("ask-send").disabled = false;
-      message("I'm ready. Ask your first question!", "assistant");
-    } catch (error) {
-      status("Could not load the model. Check internet/browser compatibility and try again.");
-      message("The local AI could not start: " + (error && error.message ? error.message : "unknown error") + ". No payment or API key is needed.", "error");
-      button.disabled = false;
-    } finally { loading = false; }
+
+    loadingPromise = (async function () {
+      try {
+        var mod = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3");
+        status("Downloading the compact AI model… keep this tab open.");
+        generator = await mod.pipeline("text-generation", MODEL, {
+          dtype: "q4",
+          device: (navigator.gpu ? "webgpu" : "wasm"),
+          progress_callback: downloadProgress
+        });
+        status("Free AI is ready on this device.");
+        if (button) {
+          button.textContent = "AI ready ✓";
+          button.disabled = true;
+        }
+        var sendButton = byId("ask-send");
+        if (sendButton) sendButton.disabled = false;
+        message("I'm ready. Ask your first question!", "assistant");
+        return generator;
+      } catch (error) {
+        status("Could not load the model. Check internet/browser compatibility and try again.");
+        message("The local AI could not start: " + (error && error.message ? error.message : "unknown error") + ". No payment or API key is needed.", "error");
+        if (button) button.disabled = false;
+        return null;
+      } finally {
+        loading = false;
+        loadingPromise = null;
+      }
+    })();
+    return loadingPromise;
   }
 
   window.TakhleeqAI = {
