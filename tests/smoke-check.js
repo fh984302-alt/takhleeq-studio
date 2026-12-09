@@ -10,7 +10,7 @@ const privacy = fs.readFileSync("privacy.html", "utf8");
 for (const feature of ["Dashboard", "Idea Lab", "My Projects", "Timeline", "Notes Visualizer", "Portfolio", "Evidence Vault", "Ask Takhleeq"]) {
   assert.ok(html.includes(feature), `Missing app section: ${feature}`);
 }
-for (const behavior of ["editproject", "deleteproject", "editTask", "saveEvidence", "restoreBackup", "makeplan", "projectId", "20*1024*1024", "replace the workspace", "No projects match your search", "4*1024*1024", "evidenceSize", "applyLanguage", "ڈیش بورڈ", "translateUI", "آپ کا خیال", "Main navigation", "min-height:44px", "Skip to main content", "aria-live=\"polite\"", "MutationObserver", "data-goto", "role=\"button\"", "ask-takhleeq.js", "ask-signin", "ask-signup", "ask-send"]) {
+for (const behavior of ["editproject", "deleteproject", "editTask", "saveEvidence", "restoreBackup", "makeplan", "projectId", "20*1024*1024", "replace the workspace", "No projects match your search", "4*1024*1024", "evidenceSize", "applyLanguage", "ڈیش بورڈ", "translateUI", "آپ کا خیال", "Main navigation", "min-height:44px", "Skip to main content", "aria-live=\"polite\"", "MutationObserver", "data-goto", "role=\"button\"", "ask-takhleeq.js", "ask-load", "ask-model-status", "ask-send", "FREE · ON-DEVICE AI"]) {
   assert.ok(html.includes(behavior), `Missing expected behavior: ${behavior}`);
 }
 assert.equal(manifest.name, "Takhleeq Studio");
@@ -82,13 +82,12 @@ const publicConfig = fs.readFileSync("cloud-config.js", "utf8");
 assert.ok(html.includes('src="./ask-takhleeq.js"'), "Ask Takhleeq client must be loaded");
 assert.ok(html.includes('data-page="assistant"'), "Ask Takhleeq navigation missing");
 assert.ok(html.includes('id="ask-prompt"'), "Ask Takhleeq prompt input missing");
-assert.ok(assistantClient.includes('functions/v1/ai-assistant'), "Assistant must call the protected Edge Function");
-assert.ok(assistantClient.includes('signInWithPassword'), "Assistant sign-in flow missing");
-assert.ok(assistantClient.includes('signUp'), "Assistant account creation flow missing");
-assert.ok(edge.includes('consume_ai_quota'), "Assistant server quota check missing");
-assert.ok(edge.includes('OPENAI_API_KEY'), "AI key must be read server-side");
-assert.ok(publicConfig.includes("TAKHLEEQ_SUPABASE_CONFIG"), "Public Supabase config placeholder missing");
-assert.ok(!publicConfig.includes("OPENAI_API_KEY"), "OpenAI secret must never appear in browser config");
+assert.ok(assistantClient.includes('@huggingface/transformers@3'), "Free local AI runtime missing");
+assert.ok(assistantClient.includes('onnx-community/Qwen2.5-0.5B-Instruct'), "Compact local model missing");
+assert.ok(assistantClient.includes('device: (navigator.gpu ? "webgpu" : "wasm")'), "Local WebGPU/WASM execution missing");
+assert.ok(!assistantClient.includes('functions/v1/ai-assistant'), "Browser must not call paid cloud AI");
+assert.ok(!html.includes('supabase-js@2'), "Unused Supabase browser client should not load");
+assert.ok(!html.includes('ask-signin') && !html.includes('ask-signup'), "Free local AI must not require an account");
 new vm.Script(assistantClient, { filename: "ask-takhleeq.js" });
 
 console.log("Takhleeq Studio static, syntax, Notes Visualizer runtime, and Ask Takhleeq integration checks passed.");
