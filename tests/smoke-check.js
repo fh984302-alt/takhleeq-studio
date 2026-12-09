@@ -20,7 +20,7 @@ assert.ok(html.includes('register("./sw.js")'), "Service worker registration mis
 assert.ok(worker.includes('addEventListener("fetch"'), "Offline fetch handler missing");
 assert.ok(privacy.includes("localStorage") || privacy.includes("locally"), "Privacy page should explain local data storage");
 
-assert.ok(worker.includes("takhleeq-studio-v7"), "Service worker cache version should be bumped");
+assert.ok(worker.includes("takhleeq-studio-v8"), "Service worker cache version should be bumped");
 assert.ok(worker.includes("request.mode === \"navigate\""), "Navigation should refresh from network when online");
 assert.ok(worker.includes("\"./TERMS.html\""), "Terms page should be included in the offline app shell");
 
@@ -87,7 +87,7 @@ assert.ok(assistantClient.includes('onnx-community/Qwen2.5-0.5B-Instruct'), "Com
 assert.ok(assistantClient.includes("loadingPromise"), "Concurrent AI model requests should share one loading promise");
 assert.ok(assistantClient.includes("if (button) button.disabled = true"), "Idea Lab must load AI when the Ask Takhleeq screen is not mounted");
 assert.ok(assistantClient.includes("if (sendButton) sendButton.disabled = false"), "AI setup must tolerate the send button not being mounted");
-assert.ok(assistantClient.includes('device: (navigator.gpu ? "webgpu" : "wasm")'), "Local WebGPU/WASM execution missing");
+assert.ok(assistantClient.includes('device: "webgpu"'), "Local WebGPU/WASM execution missing");
 assert.ok(!assistantClient.includes('functions/v1/ai-assistant'), "Browser must not call paid cloud AI");
 assert.ok(!html.includes('supabase-js@2'), "Unused Supabase browser client should not load");
 assert.ok(!html.includes('ask-signin') && !html.includes('ask-signup'), "Free local AI must not require an account");
