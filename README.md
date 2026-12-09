@@ -21,7 +21,7 @@ https://fh984302-alt.github.io/takhleeq-studio/
 - Workspace backup export and import
 - Responsive layout, keyboard focus support and installable PWA shell
 - English/Urdu navigation and core interface labels
-- Ask Takhleeq chat interface and Supabase integration scaffold
+- Ask Takhleeq on-device AI chat (optional; device-dependent)
 
 ## Data and privacy
 
@@ -31,13 +31,13 @@ See [Privacy information](privacy.html).
 
 ## Ask Takhleeq status
 
-The chat interface and secure server-side integration code are in the repository, but **live AI answers are not active yet**. Activation requires an owner-managed Supabase project, public project URL and publishable key in `cloud-config.js`, deployment of the Edge Function, and an OpenAI API key stored as a Supabase server secret. Never place a private API key in frontend code or share it in chat.
+Ask Takhleeq offers optional compact on-device AI through Transformers.js and a small open model. It requires an internet connection for the first model download; afterward the browser may cache the model. Speed and answer quality depend on the device. Model startup and inference must be tested on the target browser/device. No API key, account, subscription or billing is used.
 
 See [Ask Takhleeq setup instructions](docs/AI-INTEGRATION.md).
 
 ## Current project status
 
-This is a public prototype, not yet a production-ready commercial service. Login/cloud sync require backend configuration. Payments, public project sharing, Android APK/AAB packaging, complete Urdu translation, and full production security/privacy review are not included. The Notes Visualizer remains free and works locally without AI credentials.
+This is a finished personal workspace release (v1.0.0), not a commercial SaaS product. It is designed for personal use on one browser/device. Login/cloud sync require backend configuration. Payments, public project sharing, Android APK/AAB packaging, full Urdu translation, automatic cloud sync and commercial SaaS hosting are not included. The Notes Visualizer remains free and works locally without AI credentials.
 
 See [Commercial readiness](docs/COMMERCIAL-READINESS.md), [Security](SECURITY.md), and [draft Terms of Use](TERMS.html).
 
