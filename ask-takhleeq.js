@@ -5,6 +5,17 @@
   var MODEL = "onnx-community/Qwen2.5-0.5B-Instruct";
   function byId(id) { return document.getElementById(id); }
   function status(message) { var el = byId("ask-model-status"); if (el) el.textContent = message; }
+  function downloadProgress(info) {
+    var el = byId("ask-model-status"); if (!el) return;
+    if (!info || typeof info !== "object") return;
+    var pct = Number(info.progress);
+    if (Number.isFinite(pct)) {
+      var rounded = Math.max(0, Math.min(100, Math.round(pct)));
+      el.textContent = "Downloading " + (info.file || "AI model") + " · " + rounded + "%";
+    } else if (info.status) {
+      el.textContent = "AI setup: " + info.status + (info.file ? " · " + info.file : "");
+    }
+  }
   function message(text, kind) {
     var list = byId("ask-messages"); if (!list) return;
     var item = document.createElement("div"); item.className = "ask-message " + (kind || "assistant");
@@ -17,7 +28,7 @@
     try {
       var mod = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3");
       status("Downloading the compact AI model… keep this tab open.");
-      generator = await mod.pipeline("text-generation", MODEL, { dtype: "q4", device: (navigator.gpu ? "webgpu" : "wasm") });
+      generator = await mod.pipeline("text-generation", MODEL, { dtype: "q4", device: (navigator.gpu ? "webgpu" : "wasm"), progress_callback: downloadProgress });
       status("Free AI is ready on this device.");
       button.textContent = "AI ready ✓"; byId("ask-send").disabled = false;
       message("I'm ready. Ask your first question!", "assistant");
